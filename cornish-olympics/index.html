@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Cornish Olympics</title>
+<meta name="description" content="45 playable pasty events, from dressage to skiing. Beat the gulls and fill your medal table.">
+<meta name="theme-color" content="#080f1a">
+<link rel="icon" href="media/mark.svg">
+<link rel="preload" href="media/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/dressage.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3.5Q5 1.7 6.7 2.65L21 10.9Q22.7 12 21 13.1L6.7 21.35Q5 22.3 5 20.5Z"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.4 9a2.65 2.65 0 1 1 4 2.3c-1.25.7-1.4 1.12-1.4 2.16M12 16.65v.08"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 4h12c0 7-1.5 11-6 11S6 11 6 4Zm0 2H2q0 6 6 6m10-6h4q0 6-6 6m-4 3v4m-4 1h8"/></symbol>
+<symbol id="view" viewBox="0 0 24 24"><path d="M3 6.8h4l1.7-2.6h6.6L17 6.8h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M8 4v16m8-16v16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="medal" viewBox="0 0 24 24"><circle cx="12" cy="15.5" r="6.2"/><path d="m7.5 11-5-9h6l4 7m4 2.2L21 2h-5l-3.5 7"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+</svg>
+<main id="home">
+<div id="art"></div>
+<header>
+<div class="brand"><img src="media/mark.svg" alt=""><span>Cornish <em>Olympics</em></span></div>
+<nav>
+<button class="plain" id="records" aria-label="My records"><svg><use href="#trophy"/></svg><span>Medals</span><b id="medalCount">0/45</b></button>
+<i></i>
+<button class="icon sound" title="Sound" aria-label="Mute sound"><svg><use href="#audio"/></svg></button>
+<button class="icon full" title="Full screen" aria-label="Full screen"><svg><use href="#full"/></svg></button>
+</nav>
+</header>
+<section id="hero">
+<div id="category" class="kicker"></div>
+<h1 id="name" aria-live="polite"></h1>
+<p id="tagline"></p>
+<div class="actions"><button class="primary" id="start"><svg><use href="#play"/></svg>Play event</button>
+<button id="instructions" class="plain"><svg><use href="#help"/></svg>How to play</button></div>
+</section>
+<section id="picker" aria-label="Choose an event">
+<div id="choices">
+<button class="switch" id="previousGroup" aria-label="Previous venue"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+<div class="groups" role="group" aria-label="Venue"><button class="group" aria-pressed="true">Stadium</button><button class="group">Coast</button><button class="group">Arena</button><button class="group">Athletics</button><button class="group">Aquatics</button><button class="group">Gym &amp; combat</button><button class="group">Riding</button><button class="group">Winter</button></div>
+<button class="switch" id="nextGroup" aria-label="Next venue"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+<button id="programme"><svg><use href="#grid"/></svg>All 45 events</button>
+</div>
+<div id="events"></div>
+</section>
+</main>
+<section id="field" hidden aria-label="Competition">
+<canvas id="arcade" hidden></canvas><canvas id="world"></canvas><div id="shade"></div>
+<div id="top">
+<div id="stats"><span id="sport"></span><div><small id="aLabel"></small><b id="aValue"></b></div><div><small id="bLabel"></small><b id="bValue"></b></div></div>
+<nav><button class="icon" id="viewButton" title="Switch camera (C)" aria-label="Switch camera" aria-pressed="false"><svg><use href="#view"/></svg></button><button class="icon sound" title="Sound" aria-label="Mute sound"><svg><use href="#audio"/></svg></button><button class="icon" id="pauseButton" aria-label="Pause"><svg><use href="#pause"/></svg></button></nav>
+</div>
+<div id="pin" hidden>You</div>
+<div id="flash" aria-live="polite" hidden><strong></strong><span></span></div>
+<div id="bottom"><div id="gauge" hidden><div id="bar"><div id="sweet"></div><i></i></div></div><div id="hint"></div></div>
+</section>
+<section id="review" hidden aria-label="Slow motion replay">
+<canvas id="slowMo"></canvas><div class="feed"><strong>VAR</strong> Video Assisted Recrimping</div>
+<button class="secondary" id="backToScores">Back to results</button><div id="reviewProgress"></div>
+</section>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="panel"></div></dialog>
+<script type="module" src="main.js"></script>
+</body>
+</html>
